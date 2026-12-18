@@ -20,7 +20,11 @@ const Intro = () => {
           </div>
         </div>
         <div className="hero-art">
-          <div className="hero-orbit" aria-hidden="true" />
+          <div className="hero-breath" aria-hidden="true">
+            <span className="hero-halo" />
+            <span className="hero-ripple" />
+            <span className="hero-ripple delay" />
+          </div>
           <img src="/logos/logo-mark.png" alt="Grace Hatha Yoga: a figure seated in meditation between the sun and the moon" />
         </div>
       </div>

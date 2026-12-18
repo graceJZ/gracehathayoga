@@ -52,45 +52,76 @@
   position: relative;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .hero-art img {
   position: relative;
+  z-index: 1;
   width: min(460px, 100%);
-  animation: hero-rise 1.2s ease-out both;
+  animation: hero-rise 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-orbit {
+/* A slow breath centered on the seated figure: a warm-to-cool glow that swells
+   and settles, with faint rings rippling outward like a calm exhale. */
+.hero-breath {
   position: absolute;
-  inset: 4% 8%;
-  border-radius: 50%;
-  border: 1px dashed var(--line);
-  animation: hero-spin 80s linear infinite;
+  top: 50%;
+  left: 50%;
+  width: min(460px, 100%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
-.hero-orbit::after {
-  content: '';
+.hero-halo,
+.hero-ripple {
   position: absolute;
-  top: 8%;
-  right: 12%;
-  width: 14px;
-  height: 14px;
+  inset: 0;
+  margin: auto;
   border-radius: 50%;
-  background: var(--sun);
 }
 
-@keyframes hero-spin {
-  to { transform: rotate(360deg); }
+.hero-halo {
+  width: 74%;
+  height: 74%;
+  background: radial-gradient(circle at 42% 50%, rgba(253, 227, 205, 0.95) 0%, rgba(228, 238, 236, 0.75) 55%, rgba(228, 238, 236, 0) 72%);
+  animation: hero-halo 9s ease-in-out infinite;
+}
+
+.hero-ripple {
+  width: 58%;
+  height: 58%;
+  border: 1px solid rgba(180, 86, 26, 0.22);
+  opacity: 0;
+  animation: hero-ripple 9s ease-out infinite;
+}
+
+.hero-ripple.delay {
+  border-color: rgba(79, 115, 116, 0.22);
+  animation-delay: 4.5s;
+}
+
+@keyframes hero-halo {
+  0%, 100% { transform: scale(0.94); opacity: 0.75; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes hero-ripple {
+  0% { transform: scale(0.9); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: scale(1.75); opacity: 0; }
 }
 
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-orbit,
-  .hero-art img {
+  .hero-art img,
+  .hero-halo,
+  .hero-ripple {
     animation: none;
   }
 }
@@ -109,7 +140,8 @@
     order: -1;
   }
 
-  .hero-art img {
+  .hero-art img,
+  .hero-breath {
     width: min(300px, 80%);
   }
 
