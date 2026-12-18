@@ -13,7 +13,7 @@ const Contact = () => {
         <div className="contact-info">
           <span className="eyebrow">Get in touch</span>
           <h2>Begin your practice</h2>
-          <p>Questions about a class, a private session, or where to start? Send a note and Grace will get back to you.</p>
+          <p>Questions about a class, a private session, or where to start? Send a note and Anusha will get back to you.</p>
           <ul className="contact-list">
             <li><FiPhone /> <a href={`tel:${contact.phone}`}>{contact.phone}</a></li>
             <li><FiMail /> <a href={`mailto:${contact.email}`}>{contact.email}</a></li>

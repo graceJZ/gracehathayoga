@@ -7,7 +7,7 @@ const Intro = () => {
     <section id="intro" className="hero">
       <div className="hero-inner wrap">
         <div className="hero-text">
-          <span className="eyebrow">Classical Hatha Yoga · Pittsburgh</span>
+          <span className="eyebrow">Classical Hatha Yoga · Seattle</span>
           <h1>Where the sun<br />meets the <em>moon</em></h1>
           <p className="hero-lead">
             Hatha yoga brings together <strong>ha</strong>, the sun, and <strong>tha</strong>, the moon:

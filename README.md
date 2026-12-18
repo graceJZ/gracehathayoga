@@ -25,7 +25,7 @@ npm test
 
 ## Posting a class
 
-Classes live in `public/class.json`. The `test` entry is a template and is hidden because its date is in the past. Write `start_date` and `end_date` in **Pittsburgh local time**, with no `Z` or offset at the end:
+Classes live in `public/class.json`. The `test` entry is a template and is hidden because its date is in the past. Write `start_date` and `end_date` in **Seattle local time**, with no `Z` or offset at the end:
 
 ```json
 "start_date": "2026-11-14T08:00:00",

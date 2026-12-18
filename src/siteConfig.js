@@ -4,10 +4,10 @@
 const siteConfig = {
   name: 'Grace Hatha Yoga',
   tagline: 'Classical hatha yoga, rooted in tradition',
-  location: 'Pittsburgh, Pennsylvania, USA',
+  location: 'Seattle, Washington, USA',
 
   contact: {
-    phone: '+1 412-862-5007',
+    phone: '+1 216-272-5199',
     email: 'info@gracehathayoga.com',
     instagram: '', // e.g. '@grace.hatha.yoga'; left empty, it is not shown
     facebook: '',  // e.g. '@gracehathayoga'; left empty, it is not shown
