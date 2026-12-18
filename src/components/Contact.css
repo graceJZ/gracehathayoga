@@ -1,0 +1,66 @@
+.contact-us {
+  background: var(--moon-soft);
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-info p {
+  color: var(--ink-soft);
+  max-width: 28em;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(79, 115, 116, 0.2);
+}
+
+.contact-list svg {
+  color: var(--moon-deep);
+  flex-shrink: 0;
+}
+
+.contact-list a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contact-list a:hover {
+  color: var(--sun-deep);
+}
+
+.contact-form {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 860px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-form {
+    padding: 28px 22px;
+  }
+}
+
+.form-sent {
+  text-align: center;
+  padding: 32px 0;
+}

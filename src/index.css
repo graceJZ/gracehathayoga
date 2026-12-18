@@ -1,0 +1,314 @@
+/* Grace Hatha Yoga design tokens.
+   Ha (sun) = warm orange, Tha (moon) = sage, grounded in charcoal ink on cream. */
+:root {
+  --cream: #fbf6ee;
+  --paper: #fffdf9;
+  --sand: #f3eadc;
+  --sun: #f4914a;
+  --sun-soft: #fde3cd;
+  --sun-deep: #b4561a;
+  --moon: #b8cfcf;
+  --moon-soft: #e4eeec;
+  --moon-deep: #4f7374;
+  --ink: #232323;
+  --ink-soft: #5b5650;
+  --line: #e4d9c8;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  --radius: 18px;
+  --arch: 999px 999px 18px 18px;
+  --shadow: 0 18px 40px -24px rgba(60, 40, 20, 0.35);
+  --max: 1160px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+}
+
+h3 {
+  font-size: 1.6rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--sun-deep);
+}
+
+img {
+  max-width: 100%;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.App main {
+  flex: 1;
+}
+
+/* Layout helpers */
+.wrap {
+  width: min(var(--max), 100% - 48px);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--moon-deep);
+  margin-bottom: 14px;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 56px;
+}
+
+.section-head p {
+  color: var(--ink-soft);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-sun {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--ink);
+}
+
+.btn-sun:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.link-arrow {
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--sun);
+  padding-bottom: 2px;
+}
+
+.link-arrow:hover {
+  color: var(--sun-deep);
+}
+
+/* Forms (shared by contact, registration and RSVP) */
+.custom-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group > label {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.custom-form input[type='text'],
+.custom-form input[type='email'],
+.custom-form input[type='tel'],
+.custom-form input[type='number'],
+.custom-form textarea {
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.custom-form input:focus,
+.custom-form textarea:focus {
+  outline: none;
+  border-color: var(--sun);
+  box-shadow: 0 0 0 4px var(--sun-soft);
+}
+
+.custom-form textarea[readonly] {
+  background: var(--sand);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.inline-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-direction: row;
+}
+
+.inline-group label {
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.inline-group input {
+  margin-top: 6px;
+  accent-color: var(--sun-deep);
+  width: 16px;
+  height: 16px;
+}
+
+.form-note {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.error {
+  color: #b3261e;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.submit-button {
+  align-self: flex-start;
+}
+
+/* Page states */
+.page-state {
+  text-align: center;
+  padding: 140px 24px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--ink-soft);
+}
+
+/* Multi-line text blocks from the JSON data */
+.prose p {
+  color: var(--ink-soft);
+}
+
+.prose ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 10px;
+}
+
+.prose li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 16px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

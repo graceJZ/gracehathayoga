@@ -1,0 +1,110 @@
+.class-offerings {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.class-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 920px;
+}
+
+.class-row {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.class-row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.class-date-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--sun-soft);
+  line-height: 1;
+}
+
+.class-day {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+
+.class-month {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.class-summary h3 {
+  margin-bottom: 4px;
+}
+
+.class-summary p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.class-summary .icon {
+  vertical-align: -2px;
+}
+
+.class-sep {
+  margin: 0 10px;
+  color: var(--sun);
+}
+
+.class-buttons {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.class-empty {
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 44px 24px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.class-empty p {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 720px) {
+  .class-row {
+    grid-template-columns: 72px 1fr;
+    gap: 18px;
+  }
+
+  .class-date-block {
+    width: 72px;
+    height: 72px;
+  }
+
+  .class-day {
+    font-size: 1.8rem;
+  }
+
+  .class-buttons {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}

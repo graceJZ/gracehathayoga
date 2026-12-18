@@ -1,0 +1,23 @@
+[
+    {
+        "class_id": "test",
+        "yoga_id": "upa-yoga",
+        "name": "Upa Yoga",
+        "start_date": "2024-01-01T08:00:00",
+        "end_date": "2024-01-01T20:00:00",
+        "sessions": "Mon, Jan 1st, 8:00 AM - 11:30 AM\nMon, Jan 1st, 4:30 PM - 8:00 PM",
+        "street_1": "49 Midway Dr",
+        "street_2": null,
+        "city": "Mc Kees Rocks",
+        "state": "Pennsylvania",
+        "zipcode": "15136",
+        "fee": 1,
+        "phone": "412-862-5007",
+        "email": "info@gracehathayoga.com",
+        "description": "Upa-Yoga is a simple yet powerful set of ten practices that activate the joints, muscles and energy system, bringing ease to the whole system. It is a good starting point for those who are new to yoga, and can be used as a preparation for other yoga practices. Based on a sophisticated understanding of the body’s mechanics.",
+        "guidelines": "Due to the nature of the practices, we request you to maintain an empty stomach condition when you come for the session. There should be a gap of:\n-4 hours from the last full meal\n-2.5 hours from the last snack\n-1.5 hours from the last beverage (excluding water)\n\nDue to the nature of this practice, there are some precautions. People who fall under any of the below categories are not eligible to participate at this time:\n-Women who are currently pregnant\n-Anyone who has had a major open surgery in the last 6 months\n-Anyone who has had laproscopic surgery within the last 6 weeks\n\nAs a general note, always consult and follow your doctor's advice. If you have any questions regarding your participation, please contact us.",
+        "prerequisites": "Anyone above 14 years of age can attend. No previous experience of yoga required.",
+        "video": "https://www.youtube.com/embed/tVZcK9pjI9I",
+        "payment_link_id": "eVa6rz5qd3Mbdji8wx"
+    }
+]

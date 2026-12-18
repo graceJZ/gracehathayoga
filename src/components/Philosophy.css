@@ -1,0 +1,86 @@
+.philosophy {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 0.8fr) 1fr;
+}
+
+.philosophy-half {
+  padding: 72px 8vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.philosophy-half.sun {
+  background: var(--sun);
+}
+
+.philosophy-half.moon {
+  background: var(--moon);
+  text-align: right;
+}
+
+.philosophy-half h3 {
+  font-size: 2rem;
+  position: relative;
+}
+
+.philosophy-half p {
+  position: relative;
+  max-width: 22em;
+  margin-bottom: 0;
+}
+
+.philosophy-half.moon p {
+  margin-left: auto;
+}
+
+.philosophy-syllable {
+  position: absolute;
+  top: -0.18em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 9rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.sun .philosophy-syllable { right: 6%; }
+.moon .philosophy-syllable { left: 6%; }
+
+.philosophy-center {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 72px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.philosophy-center .eyebrow {
+  color: var(--moon);
+}
+
+.philosophy-center p {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .philosophy {
+    grid-template-columns: 1fr;
+  }
+
+  .philosophy-half,
+  .philosophy-half.moon {
+    padding: 56px 28px;
+    text-align: left;
+  }
+
+  .philosophy-half.moon p {
+    margin-left: 0;
+  }
+
+  .moon .philosophy-syllable { left: auto; right: 6%; }
+}

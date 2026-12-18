@@ -1,0 +1,92 @@
+.yoga-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 72px;
+    align-items: start;
+    padding: 80px 0;
+}
+
+.yoga-tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--moon-deep);
+    margin: 0;
+}
+
+.yoga-hero-image {
+    position: sticky;
+    top: 110px;
+}
+
+.yoga-hero-image img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--arch);
+    box-shadow: var(--shadow);
+}
+
+.yoga-benefits {
+    background: var(--sand);
+    padding: 88px 0;
+}
+
+.benefit-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.benefit-grid li {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 28px;
+    font-size: 1.05rem;
+}
+
+.benefit-index {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--sun-deep);
+    margin-bottom: 8px;
+}
+
+.yoga-video {
+    padding: 88px 0;
+}
+
+.video-container {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-width: 960px;
+    margin: 0 auto;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.video-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 900px) {
+    .yoga-hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 48px 0;
+    }
+
+    .yoga-hero-image {
+        position: static;
+        order: -1;
+        max-width: 420px;
+    }
+}
