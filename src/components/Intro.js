@@ -20,12 +20,12 @@ const Intro = () => {
           </div>
         </div>
         <div className="hero-art">
-          <div className="hero-breath" aria-hidden="true">
-            <span className="hero-halo" />
-            <span className="hero-ripple" />
-            <span className="hero-ripple delay" />
+          {/* Ha (sun) and Tha (moon) draw together around the seated figure. */}
+          <div className="hero-mark" role="img" aria-label="Grace Hatha Yoga: a figure seated in meditation between the sun and the moon">
+            <div className="hero-layer sun"><img src="/logos/hero-sun.png" alt="" /></div>
+            <div className="hero-layer moon"><img src="/logos/hero-moon.png" alt="" /></div>
+            <div className="hero-layer figure"><img src="/logos/hero-figure.png" alt="" /></div>
           </div>
-          <img src="/logos/logo-mark.png" alt="Grace Hatha Yoga: a figure seated in meditation between the sun and the moon" />
         </div>
       </div>
     </section>

@@ -49,80 +49,70 @@
 }
 
 .hero-art {
-  position: relative;
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
-.hero-art img {
+/* Three layers cut from the same centered logo, stacked exactly on top of each
+   other. Motion is horizontal only, so nothing depends on a visual center. */
+.hero-mark {
   position: relative;
-  z-index: 1;
-  width: min(460px, 100%);
-  animation: hero-rise 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* A slow breath centered on the seated figure: a warm-to-cool glow that swells
-   and settles, with faint rings rippling outward like a calm exhale. */
-.hero-breath {
-  position: absolute;
-  top: 50%;
-  left: 50%;
   width: min(460px, 100%);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 
-.hero-halo,
-.hero-ripple {
+.hero-layer,
+.hero-layer img {
   position: absolute;
   inset: 0;
-  margin: auto;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
 }
 
-.hero-halo {
-  width: 74%;
-  height: 74%;
-  background: radial-gradient(circle at 42% 50%, rgba(253, 227, 205, 0.95) 0%, rgba(228, 238, 236, 0.75) 55%, rgba(228, 238, 236, 0) 72%);
-  animation: hero-halo 9s ease-in-out infinite;
+.hero-layer img {
+  display: block;
+  animation-duration: 1.8s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
 }
 
-.hero-ripple {
-  width: 58%;
-  height: 58%;
-  border: 1px solid rgba(180, 86, 26, 0.22);
-  opacity: 0;
-  animation: hero-ripple 9s ease-out infinite;
-}
+.hero-layer.sun img { animation-name: hero-sun-in; }
+.hero-layer.moon img { animation-name: hero-moon-in; }
+.hero-layer.figure img { animation-name: hero-figure-in; animation-delay: 0.7s; animation-duration: 1.4s; }
 
-.hero-ripple.delay {
-  border-color: rgba(79, 115, 116, 0.22);
-  animation-delay: 4.5s;
-}
+/* After arriving, sun and moon breathe gently toward and away from each other. */
+.hero-layer.sun { animation: hero-sun-breathe 10s ease-in-out 1.8s infinite; }
+.hero-layer.moon { animation: hero-moon-breathe 10s ease-in-out 1.8s infinite; }
 
-@keyframes hero-halo {
-  0%, 100% { transform: scale(0.94); opacity: 0.75; }
-  50% { transform: scale(1.06); opacity: 1; }
-}
-
-@keyframes hero-ripple {
-  0% { transform: scale(0.9); opacity: 0; }
-  15% { opacity: 1; }
-  100% { transform: scale(1.75); opacity: 0; }
-}
-
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+@keyframes hero-sun-in {
+  from { opacity: 0; transform: translateX(-36px); }
   to { opacity: 1; transform: none; }
 }
 
+@keyframes hero-moon-in {
+  from { opacity: 0; transform: translateX(36px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-figure-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-sun-breathe {
+  0%, 100% { transform: none; }
+  50% { transform: translateX(-5px); }
+}
+
+@keyframes hero-moon-breathe {
+  0%, 100% { transform: none; }
+  50% { transform: translateX(5px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-art img,
-  .hero-halo,
-  .hero-ripple {
-    animation: none;
+  .hero-layer,
+  .hero-layer img {
+    animation: none !important;
   }
 }
 
@@ -140,8 +130,7 @@
     order: -1;
   }
 
-  .hero-art img,
-  .hero-breath {
+  .hero-mark {
     width: min(300px, 80%);
   }
 
