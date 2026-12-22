@@ -17,13 +17,17 @@
 .yoga-hero-image {
     position: sticky;
     top: 110px;
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
 }
 
 .yoga-hero-image img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    display: block;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
-    border-radius: var(--arch);
+    border-radius: var(--capsule);
     box-shadow: var(--shadow);
 }
 
@@ -87,6 +91,6 @@
     .yoga-hero-image {
         position: static;
         order: -1;
-        max-width: 420px;
+        max-width: 320px;
     }
 }

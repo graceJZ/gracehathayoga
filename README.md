@@ -18,6 +18,7 @@ npm test
 | --- | --- |
 | Name, tagline, contact details, Google Form ids, footer logos | `src/siteConfig.js` |
 | Practices (offerings) | `public/yoga.json` |
+| Practice photos (2:3 portrait, shown as capsules) | `public/images/practices/` |
 | Classes | `public/class.json` |
 | Events | `public/event.json` |
 | Logos and icons | `public/logos/`, `public/logo192.png`, `public/logo512.png`, `public/favicon.ico` |

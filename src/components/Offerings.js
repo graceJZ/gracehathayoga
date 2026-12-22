@@ -23,11 +23,10 @@ const Offerings = () => {
           <p>Each practice is taught in full, as a complete process you can carry home and make your own.</p>
         </div>
         <div className="program-grid">
-          {displayedPrograms.map((program, i) => (
+          {displayedPrograms.map(program => (
             <a key={program.yoga_id} href={`/#/yoga/${program.yoga_id}`} className="program-card">
               <div className="program-image">
                 <img src={program.image_url} alt={program.name} loading="lazy" />
-                <span className="program-number">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <h3>{program.name}</h3>
               <p>{program.tagline}</p>

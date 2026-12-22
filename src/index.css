@@ -18,7 +18,7 @@
   --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
 
   --radius: 18px;
-  --arch: 999px 999px 18px 18px;
+  --capsule: 999px;
   --shadow: 0 18px 40px -24px rgba(60, 40, 20, 0.35);
   --max: 1160px;
 }

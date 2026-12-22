@@ -7,7 +7,8 @@
 .program-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   text-decoration: none;
   color: var(--ink);
 }
@@ -15,8 +16,9 @@
 .program-image {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--arch);
+  max-width: 340px;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--capsule);
   overflow: hidden;
   background: var(--sand);
   margin-bottom: 22px;
@@ -33,18 +35,6 @@
   transform: scale(1.05);
 }
 
-.program-number {
-  position: absolute;
-  left: 18px;
-  bottom: 14px;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  color: var(--ink);
-  background: var(--cream);
-  border-radius: 999px;
-  padding: 2px 12px;
-}
-
 .program-card h3 {
   margin-bottom: 6px;
 }
@@ -58,6 +48,21 @@
 .show-more-container {
   text-align: center;
   margin-top: 56px;
+}
+
+/* Center a practice left alone on the last row. */
+@media (min-width: 961px) {
+  .program-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 960px) {
+  .program-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 18px);
+  }
 }
 
 @media (max-width: 960px) {
