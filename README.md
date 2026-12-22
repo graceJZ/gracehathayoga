@@ -46,10 +46,6 @@ Classes live in `public/class.json`. The `test` entry is a template and is hidde
 
 ## Deployment
 
-Hosted on **GitHub Pages**: `main` holds the source and `gh-pages` holds the built site.
+Hosted on **GitHub Pages**. Every change to `main` is tested, built and published automatically by `.github/workflows/publish.yml`, usually within a few minutes. Progress and errors show in the repo's **Actions** tab. If a check fails, the live site stays as it was.
 
-```bash
-npm run deploy
-```
-
-This builds the app and pushes `/build` to the `gh-pages` branch.
+To publish again without a change, open **Actions → Publish site → Run workflow**.
