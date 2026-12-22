@@ -30,7 +30,6 @@ const Offerings = () => {
               </div>
               <h3>{program.name}</h3>
               <p>{program.tagline}</p>
-              <span className="link-arrow">Discover</span>
             </a>
           ))}
         </div>
