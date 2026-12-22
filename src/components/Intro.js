@@ -8,11 +8,11 @@ const Intro = () => {
       <div className="hero-inner wrap">
         <div className="hero-text">
           <span className="eyebrow">Classical Hatha Yoga · Seattle</span>
-          <h1>Where the sun<br />meets the <em>moon</em></h1>
+          <h1>Discover the ancient science of <em>Hatha Yoga</em> for holistic <span className="nowrap">well-being.</span></h1>
           <p className="hero-lead">
             Hatha yoga brings together <strong>ha</strong>, the sun, and <strong>tha</strong>, the moon:
             the active and the receptive within us. Grace Hatha Yoga teaches classical practices in their
-            traditional form, to bring balance to body, breath and mind.
+            traditional form, to bring balance to body and mind.
           </p>
           <div className="hero-actions">
             <HashLink smooth to="/#future-class" className="btn btn-sun">Upcoming classes</HashLink>

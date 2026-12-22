@@ -3,7 +3,6 @@ import { HashRouter as Router, Route, Routes } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import Navigation from './components/Navigation';
 import Intro from './components/Intro';
-import Philosophy from './components/Philosophy';
 import Offerings from './components/Offerings';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -25,7 +24,6 @@ const App = () => {
                         <Route path="/" element={
                             <>
                                 <Intro />
-                                <Philosophy />
                                 <Offerings />
                                 <FutureClass />
                                 <Contact />
