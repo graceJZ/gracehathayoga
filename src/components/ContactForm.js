@@ -1,5 +1,9 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import siteConfig from '../siteConfig';
+import './ContactForm.css';
+
+// People take longer than this to write a message; bots usually don't.
+const MIN_FILL_MS = 3000;
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -9,6 +13,8 @@ const ContactForm = () => {
   });
   const [emailError, setEmailError] = useState('');
   const [sent, setSent] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const shownAt = useRef(Date.now());
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -28,12 +34,25 @@ const ContactForm = () => {
   const resetForm = () => {
     setFormData({ email: '', phone: '', message: '' });
     setEmailError('');
+    setHoneypot('');
+  };
+
+  const sendAnother = () => {
+    shownAt.current = Date.now();
+    setSent(false);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (!validateEmail(formData.email)) {
+      return;
+    }
+
+    // Drop likely spam, but show the usual thank-you so bots learn nothing.
+    if (honeypot || Date.now() - shownAt.current < MIN_FILL_MS) {
+      resetForm();
+      setSent(true);
       return;
     }
 
@@ -62,7 +81,7 @@ const ContactForm = () => {
       <div className="form-sent">
         <h3>Thank you</h3>
         <p className="form-note">Your message is on its way. We will get back to you soon.</p>
-        <button className="btn btn-ghost" onClick={() => setSent(false)}>Send another</button>
+        <button className="btn btn-ghost" onClick={sendAnother}>Send another</button>
       </div>
     );
   }
@@ -105,6 +124,19 @@ const ContactForm = () => {
           rows="6"
           required
         ></textarea>
+      </div>
+      {/* Honeypot: hidden from people, so only bots fill it in. */}
+      <div className="contact-extra" aria-hidden="true">
+        <label htmlFor="contact-extra">Leave this field empty</label>
+        <input
+          type="text"
+          id="contact-extra"
+          name="contact_extra"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
       <button type="submit" className="btn btn-sun submit-button">Send message</button>
     </form>
